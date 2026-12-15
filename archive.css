@@ -1,0 +1,66 @@
+/* Archive reader, simplified. Files on the left, the reader on the right; the glass is the video,
+   the label plate on the console carries the title, one line and the two actions. */
+.ar{--ink:#34302a;--cream:#f6f3eb;--red:var(--pink-600);color:var(--ink);position:relative;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:end;gap:clamp(20px,3vw,48px);padding:0 28px;height:calc(100svh - 58px);min-height:560px;box-sizing:border-box;overflow:hidden}
+.ar .wm-mach{position:relative;width:min(max(calc(100svh - 62px),498px),calc(100vw - 300px),1100px);aspect-ratio:1;margin-bottom:-.4%}
+.ar .wm-shake{position:absolute;inset:0}
+.ar .wm-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ar .wm-svg text{fill:var(--ink)}
+.ar .wm-plate{font:600 12.5px 'DM Sans',system-ui,sans-serif;letter-spacing:.14em}
+.ar .wm-reel,.ar .wm-lever{transform-box:view-box}
+.ar .wm-reel.ar-spin{animation:arSpin 6s linear infinite}
+@keyframes arSpin{to{transform:rotate(360deg)}}
+.ar .wm-screen{position:absolute;overflow:hidden;border-radius:calc(var(--u,1px)*10);background:radial-gradient(130% 95% at 50% 0%,#fdfcf9 0%,#f1efea 62%,#e3e0d8 100%)}
+.ar .wm-film,.ar .wm-cell{position:absolute;inset:0}
+.ar-cell{display:grid;place-items:center;overflow:hidden}
+.ar-cell>.ar-vid{transform:scale(calc(var(--k,1)*1.45));transform-origin:50% 50%}
+/* each preview is its own opaque slide, so the next one covers the last as it slides in */
+.ar .wm-cell{background:radial-gradient(130% 95% at 50% 0%,#fdfcf9 0%,#f1efea 62%,#e3e0d8 100%)}
+.ar-pp{position:absolute;z-index:3;right:calc(var(--u,1px)*16);bottom:calc(var(--u,1px)*16);width:max(36px,calc(var(--u,1px)*44));height:max(36px,calc(var(--u,1px)*44));border-radius:50%;border:1px solid rgba(43,40,35,.18);background:rgba(255,255,255,.75);color:var(--ink);box-shadow:0 4px 12px -6px rgba(43,40,35,.4);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}
+.ar-pp:hover{background:#fff}
+.ar-pp svg{width:45%;height:45%;fill:currentColor}
+.ar-pp .i-play{display:none}.ar-pp[aria-pressed="true"] .i-play{display:block}.ar-pp[aria-pressed="true"] .i-pause{display:none}
+.ar-pp:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+/* label plate */
+.ar .ar-plate-m{display:none}
+.ar-plate{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u,1px)*24);padding:0 calc(var(--u,1px)*36);box-sizing:border-box}
+.ar-words{min-width:0}
+.ar-kick{margin:0 0 calc(var(--u,1px)*7);font:500 max(11px,calc(var(--u,1px)*12.5))/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b655b}
+.ar-title{margin:0 0 calc(var(--u,1px)*6);font:400 max(20px,calc(var(--u,1px)*30))/1.05 'Patrick Hand',cursive;letter-spacing:0;color:var(--ink)}
+.ar-line{margin:0;font:400 max(12px,calc(var(--u,1px)*15))/1.35 'DM Sans',system-ui,sans-serif;color:#4f4940;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar-acts{display:flex;gap:calc(var(--u,1px)*10);flex:none}
+.ar-acts button{font:400 max(15px,calc(var(--u,1px)*19))/1 'Patrick Hand',cursive;min-height:40px;padding:0 calc(var(--u,1px)*18);border:1.5px solid var(--ink);border-radius:3px 6px 4px 5px;background:transparent;color:var(--ink);cursor:pointer}
+.ar-acts .ar-read{background:var(--ink);color:#fbf8f0}
+.ar-acts button:hover{transform:translateY(-1px)}
+.ar-acts .ar-read:disabled{background:transparent;color:#8a8478;border-style:dashed;cursor:default;transform:none}
+.ar-acts button:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+/* lever hot spot */
+.ar .wm-hot{all:unset;position:absolute;box-sizing:border-box;cursor:pointer;z-index:2;border:1.5px dashed transparent;border-radius:40% 40% 46% 46%;transition:border-color .2s}
+.ar .wm-hot:hover{border-color:rgba(52,48,42,.42)}.ar .wm-hot:focus-visible{border-color:var(--ink)}
+/* files */
+.ar-files{display:flex;flex-direction:column;gap:22px;padding-bottom:6vh}
+.ar .wm-file{all:unset;cursor:pointer;display:block;width:clamp(140px,13vw,190px);aspect-ratio:220/280;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.ar .wm-file:nth-child(odd){transform:rotate(-2.5deg)}.ar .wm-file:nth-child(even){transform:rotate(2deg) translateX(10%)}
+.ar .wm-file:hover{transform:translateY(-4px)}
+.ar .wm-file.on{transform:rotate(0) translateX(8%)}
+.ar .wm-file:focus-visible{outline:2px dashed var(--ink);outline-offset:8px;border-radius:6px}
+.ar .wm-file svg{width:100%;height:100%;overflow:visible}
+.ar .wm-paper{transition:transform .35s cubic-bezier(.3,1.3,.5,1)}.ar .wm-file.on .wm-paper{transform:translateY(-12px)}
+.ar .wm-on{opacity:0;transition:opacity .2s .15s}.ar .wm-file.on .wm-on{opacity:1}
+.ar .wm-ftab{font:400 18px 'Patrick Hand',cursive;fill:var(--ink)}
+.ar .wm-flabel{font:400 21px 'Patrick Hand',cursive;fill:var(--ink)}
+.ar .wm-fsub{font:500 12px 'DM Sans',sans-serif;letter-spacing:.04em;fill:#6b655b}
+.ar .wm-ftype{font:400 15px 'Patrick Hand',cursive;letter-spacing:.1em;fill:var(--ink)}
+.ar .wm-stamp{font:400 15px 'Patrick Hand',cursive;letter-spacing:.12em;fill:var(--red)}
+@media (max-width:760px){
+  .ar{grid-template-columns:1fr;justify-items:center;padding:16px 12px 24px;min-height:0;height:auto;align-items:start}
+  .ar .wm-mach{width:min(100%,560px)}
+  .ar-files{order:2;flex-direction:row;gap:16px;padding:0;justify-content:center}
+  .ar .wm-file{width:min(40vw,160px)}
+  .ar .wm-file:nth-child(n){transform:none}.ar .wm-file.on{transform:translateY(-6px)}
+  .wm-shake .ar-plate{display:none}
+  .ar .ar-plate-m{display:flex;position:static;order:1;width:min(100%,560px);flex-wrap:wrap;gap:12px;padding:14px 16px;background:var(--cream);border:1.5px solid var(--ink);border-radius:4px 7px 5px 6px}
+  .ar-plate-m .ar-line{white-space:normal}
+  .ar-plate-m .ar-acts button{min-height:44px;font-size:18px;padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){.ar .wm-file,.ar .wm-paper,.ar .wm-on{transition:none}.ar .wm-reel.ar-spin{animation:none}}
+.ar-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}

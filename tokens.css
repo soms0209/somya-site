@@ -1,0 +1,50 @@
+/* =========================================================================
+   Portfolio colour tokens. Built only from colours already in the site.
+   Roles:
+   - Main colours: the navigation colours (post-it yellow, folder blue, folder pink, sage).
+   - CTAs: black and white.
+   - Highlights: pink.
+   Steps: 100 = tint/background, 200-400 = fills, marks and lines, 600 = text (4.5:1+ on white and paper).
+   ========================================================================= */
+#view-case,.wm-host{
+  /* neutrals */
+  --white:#ffffff;
+  --paper:#fbfaf6;
+  --rule:#ececea;
+  --ink-400:#8a8478;   /* captions, labels */
+  --ink-600:#5b564d;   /* body text on paper */
+  --ink-900:#2b2823;   /* headings, primary CTA */
+
+  /* pink: highlights, built on the blush of the "play" nav tab (#f2b8c0); all steps share its hue.
+     600 is the same blush, darkened only as far as text needs (4.96:1 on white). */
+  --pink-100:#fbe9eb;
+  --pink-200:#f6d3d8;
+  --pink-300:#f2b8c0;   /* play tab */
+  --pink-400:#e7a0aa;
+  --pink-600:#a65964;
+
+  /* blue (folder 01) */
+  --blue-100:#e3eaec;
+  --blue-300:#a8c4d2;
+  --blue-600:#3d6a80;
+
+  /* green (sage, machine lever) */
+  --green-100:#e6e9df;
+  --green-300:#a9bd8a;
+  --green-500:#86986d;
+  --green-600:#5c6e44;
+
+  /* yellow (post-it, brass plates) */
+  --yellow-100:#f6e3a1;
+  --yellow-300:#f0cd72;
+  --yellow-600:#8a6514;
+
+  /* roles */
+  --cta-bg:var(--ink-900);
+  --cta-fg:var(--white);
+  --cta2-bg:var(--white);
+  --cta2-fg:var(--ink-900);
+  --highlight:var(--pink-600);       /* highlighted text: eyebrows, labels, links */
+  --highlight-mark:var(--pink-400);  /* rules, dots, underlines, guides */
+  --highlight-bg:var(--pink-100);    /* tinted backgrounds */
+}
